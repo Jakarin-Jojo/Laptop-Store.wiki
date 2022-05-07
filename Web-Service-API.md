@@ -112,7 +112,7 @@ Response body:
 ```
 ### POST
 ### Sign in
-HTTP request: `POST laptop-store/api/buy-laptop/`  
+HTTP request: `POST laptop-store/api/user/sign-in`  
 Response: status code `200` and with the token for access.     
 Example Request:  
 ```cmd
