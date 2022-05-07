@@ -5,7 +5,7 @@ Provides a service for laptop stores to manage a store's database that will stor
 `Content-Type: application/json`
 `Accept: application/json`
 ### Request header  
-`Authorization: Bearer token`  
+`Authorization: Bearer {token}`  
 ### Status Code
 |Status code    |Default Message|Meaning|
 |---------------|---------------|-------|
@@ -67,10 +67,78 @@ Response body:
   }
 ]
 ```
-### POST
-### Buy the Laptop  
-HTTP request: `POST laptop-store/api/buy-laptop/`    
+### **get all laptop**      
+HTTP request: `GET laptop-store/api/laptop/get_all_laptop`   
+Response: status code `200` and a list of laptop JSON objects.  
 Example Request:
+```cmd
+curl -X GET https://laptop-store.com/api/laptop/get_all_laptop 
+```      
+Response body:    
+```JSON
+[
+  {
+    "id":1,
+    "company": "Apple",
+    "product": "MacBook Pro",
+    "type_name": "Ultrabook",
+    "screen_size_inches": 13.3,
+    "screen_resolution": "IPS Panel Retina Display 2560x1600",
+    "CPU": "Intel Core i5 2.3GHz",
+    "ram": "8GB",
+    "memory": "128GB SSD",
+    "GPU": "Intel Iris Plus Graphics 640",
+    "operating_system": "macOS",
+    "weight": "1.37kg",
+    "price_euros": 1339.69
+  },
+  {
+    "id": "2",
+    "company": "Apple",
+    "product": "Macbook Air",
+    "type_name": "Ultrabook",
+    "screen_size_inches": 13.3,
+    "screen_resolution": "1440x900",
+    "CPU": "Intel Core i5 1.8GHz",
+    "ram": "8GB",
+    "memory": "128GB Flash Storage",
+    "GPU": "Intel HD Graphics 6000",
+    "operating_system": "macOS",
+    "weight": "1.34kg",
+    "price_euros": "898.94"
+  },
+  ...
+]
+```
+### POST
+### Sign in
+HTTP request: `POST laptop-store/api/buy-laptop/`  
+Response: status code `200` and with the token for access.     
+Example Request:  
+```cmd
+curl -X POST https://laptop-store.com/api/buy-laptop/ \
+-H 'Accept: application/json' \
+-H 'Authorization: Bearer {ACCESS_TOKEN}' \
+-H 'Content-Type: application/json' \
+-d '{
+      "username":"Jakarin123",
+      "passworde":"Chujan456"
+}'
+```
+Response body:    
+```JSON
+{
+ "data":{
+        "userID":1,
+        "token":"token"
+       }
+}
+```
+
+### Buy the Laptop  
+HTTP request: `POST laptop-store/api/buy-laptop/`  
+Response: status code `200` and an empty JSON object.          
+Example Request:  
 ```cmd
 curl -X POST https://laptop-store.com/api/buy-laptop/ \
 -H 'Accept: application/json' \
@@ -83,22 +151,34 @@ curl -X POST https://laptop-store.com/api/buy-laptop/ \
       "laptop_id":51
 }'
 ```
-  
-Response body:  
+ 
+Response body:    
 ```
 {}
 ```
 ### Add Laptop  to the database
-HTTP request: `POST laptop-store/api/add-laptop/`    
-Example Request:
+HTTP request: `POST laptop-store/api/add-laptop/`   
+Response: status code `200` and an empty JSON object.       
+Example Request:  
 ```cmd
 curl -X POST https://laptop-store.com/api/add-laptop/ \
 -H 'Accept: application/json' \
 -H 'Authorization: Bearer {ACCESS_TOKEN}' \
 -H 'Content-Type: application/json' \
 -d '{
-      
-}'
+    "company": "Apple",
+    "product": "MacBook Pro",
+    "type_name": "Ultrabook",
+    "screen_size_inches": 13.3,
+    "screen_resolution": "IPS Panel Retina Display 2560x1600",
+    "CPU": "Intel Core i5 2.3GHz",
+    "ram": "8GB",
+    "memory": "128GB SSD",
+    "GPU": "Intel Iris Plus Graphics 640",
+    "operating_system": "macOS",
+    "weight": "1.37kg",
+    "price_euros": 1339.69
+  },'
 ```
 Response body:  
 ```
