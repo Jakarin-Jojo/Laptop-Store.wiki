@@ -19,6 +19,8 @@ Provides a service for laptop stores to manage a store's database that will stor
 |5xx Server Error|              |       |
 |500             |Internal Server Error|An unexpected error occurred inside the server that prevented it from fulfilling the request.|
 ## API
+### URL
+`https://laptop-store/api/`
 ### GET  
 ### **get all customer**      
 HTTP request: `GET laptop-store/api/customer/get_all_customer`   
