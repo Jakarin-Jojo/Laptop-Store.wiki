@@ -3,6 +3,7 @@ Provides a service for laptop stores to manage a store's database that will stor
 ## Common Components  
 ### commonly accepted content-types for representations of data
 `Content-Type: application/json`
+`Accept: application/json`
 ### Request header  
 `Authorization: Bearer token`  
 ### Status Code
@@ -13,15 +14,19 @@ Provides a service for laptop stores to manage a store's database that will stor
 |201            |Created        |A resource has been created on the server, presumably in response to a client request.|
 |4xx Client Error|              |       |
 |400             |Bad Request   |The server could not understand the request, probably due to a syntax error.|
+|401             |Unauthorized  |The request lacked proper authorization.|
 |404             |Not Found     |The requested resource was not found or is not available.|
 |5xx Server Error|              |       |
 |500             |Internal Server Error|An unexpected error occurred inside the server that prevented it from fulfilling the request.|
 ## API
 ### GET  
 ### **get all customer**      
-HTTP request: `GET /api/laptop-store/customer/get_all_customer`   
-Response: status code `200` and a list of a customer JSON objects.  
-Example Request:`GET /api/laptop-store/customer/get_all_customer`      
+HTTP request: `GET laptop-store/api/customer/get_all_customer`   
+Response: status code `200` and a list of customer JSON objects.  
+Example Request:
+```cmd
+curl -X GET https://laptop-store.com/api/customer/get_all_customer 
+```      
 Response body:    
 ```JSON
 [
@@ -43,10 +48,13 @@ Response body:
 ]
 ```
 ### **get customer by id**    
-HTTP request: `GET /api/laptop-store/customer/get_by_id/{id}`    
+HTTP request: `GET laptop-store/api/customer/get_by_id/{id}`    
 Response: status code `200` and a customer JSON object.      
-Path Parameter: `(int) id: laptop identification number`    
-Example Request:`GET /api/laptop-store/customer/get_by_id/1`    
+Path Parameter:`(int) id: laptop identification number`    
+Example Request:
+```cmd
+curl -X GET https://laptop-store.com/api/customer/get_by_id/1
+```   
 Response body:    
 ```JSON
 [
@@ -59,11 +67,40 @@ Response body:
   }
 ]
 ```
+### POST
 ### Buy the Laptop  
-HTTP request: `POST /api/laptop-store/buy/`    
-Json body parementer:``  
-Example Request:`GET /api/laptop-store/customer/get_by_id/1`  
+HTTP request: `POST laptop-store/api/buy-laptop/`    
+Example Request:
+```cmd
+curl -X POST https://laptop-store.com/api/buy-laptop/ \
+-H 'Accept: application/json' \
+-H 'Authorization: Bearer {ACCESS_TOKEN}' \
+-H 'Content-Type: application/json' \
+-d '{
+      "firstname":"Jakarin",
+      "lastname":"Chujan",
+      "gender":"male",
+      "laptop_id":51
+}'
+```
+  
 Response body:  
-```JSON
+```
+{}
+```
+### Add Laptop  to the database
+HTTP request: `POST laptop-store/api/add-laptop/`    
+Example Request:
+```cmd
+curl -X POST https://laptop-store.com/api/add-laptop/ \
+-H 'Accept: application/json' \
+-H 'Authorization: Bearer {ACCESS_TOKEN}' \
+-H 'Content-Type: application/json' \
+-d '{
+      
+}'
+```
+Response body:  
+```
 {}
 ```
