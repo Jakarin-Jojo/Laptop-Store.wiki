@@ -180,7 +180,7 @@ curl -X POST https://laptop-store.com/api/add-laptop/ \
     "operating_system": "macOS",
     "weight": "1.37kg",
     "price_euros": 1339.69
-  },'
+  }'
 ```
 Response body:  
 ```
